@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Tales - Interactive Storytelling for Kids</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo" >
+            <span>Little Tales</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="Ai_story.html" id="createBtn">Create</a></li>
+                <li><a href="" id="forParentsLink">Dashboard</a></li>
+                <li><a href="#about">About</a></li>
+                <li id="authNavItem">
+                    <a href="Login.html" id="loginBtn">Login</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Where Stories Come to Life!</h1>
+                <p>An interactive, inclusive storytelling experience for children</p>
+                <a href="Ai_story.html" class="cta-button" id="createStoryBtn"  >
+                    Create Your Story
+                    <span>✨</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2>What Makes Little Tales Special</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Interactive Stories</h3>
+                    <p>Children can make choices that change the story's path, creating a unique experience every time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">♿</div>
+                    <h3>Accessible Design</h3>
+                    <p>Features like text-to-speech, high contrast modes, and simplified navigation for all children.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Creative Freedom</h3>
+                    <p>Kids can create their own stories with our easy-to-use tools and share them with others.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Learning Insights</h3>
+                    <p>Parents and teachers can track reading progress and vocabulary development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stories Section -->
+        <section class="stories" id="stories">
+            <div class="section-header">
+                <h2>Popular Stories</h2>
+            </div>
+            <div class="stories-carousel" id="storiesCarousel">
+                <!-- Stories will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Parent Section -->
+        <section class="parent-section" id="parents">
+            <h2>Dashboard</h2>
+            <p>Little Tales provides tools to monitor your child's reading progress, set learning goals, and customize the storytelling experience to match their needs and interests.</p>
+            <button class="parent-btn" id="parentBtn">Check Now</button>
+        </section>
+
+        <!-- About Section -->
+        <section class="features" id="about">
+            <h2>About Little Tales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Our Mission</h3>
+                    <p>To make storytelling accessible and engaging for all children, regardless of their abilities or learning styles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>How It Works</h3>
+                    <p>Using AI and interactive technology, we create personalized stories that adapt to each child's needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Inclusivity</h3>
+                    <p>Designed with input from educators, parents, and children with diverse needs and abilities.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Parent Dashboard -->
+    <section class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <h2 class="dashboard-title">Parent Dashboard</h2>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Reading Progress</h3>
+                <p>Your child has read <strong id="storiesRead">0</strong> stories this week.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="readingProgress"></div>
+                </div>
+                <p>Goal: 5 stories per week</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>Vocabulary Growth</h3>
+                <p>New words learned: <strong id="newWords">12</strong></p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <p>20 word goal for this month</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>Your Children</h3>
+                <ul class="child-list" id="childList">
+                    <li>
+                        <span>Arjun (Age 6)</span>
+                        <div class="child-actions">
+                            <button>Progress</button>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Maya (Age 4)</span>
+                        <div class="child-actions">
+                            <button>Progress</button>
+                        </div>
+                    </li>
+                </ul>
+                <button class="submit-story" style="margin-top: 1rem;" id="addChildBtn">Add Child</button>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>Recent Activity</h3>
+                 <ul class="child-list" id="recentActivity">
+                </ul> 
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Story Reader Modal -->
+    <div class="reader-modal" id="readerModal">
+        <div class="reader-content">
+            <button class="close-modal" id="closeReader">&times;</button>
+            <h3 class="reader-title" id="readerTitle"></h3>
+            <div class="reader-image" id="readerImage"></div>
+            <div class="reader-story" id="readerStory"></div>
+            <div class="reader-actions">
+                <button class="read-aloud-btn" id="readStoryAloud">Read Aloud</button>
+                <button class="close-reader" id="closeReaderBtn">Close</button>
+            </div>
+        </div>
+    </div> 
+
+    <!-- Add Child Modal -->
+    <div class="modal" id="childModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeChildModal">&times;</button>
+            <h2>Add a Child</h2>
+            <form class="creator-form" id="childForm">
+                <div class="form-group">
+                    <label for="childName">Child's Name</label>
+                    <input type="text" id="childName" placeholder="Enter child's name" required>
+                </div>
+                <div class="form-group">
+                    <label for="childAge">Age</label>
+                    <input type="number" id="childAge" placeholder="Enter child's age" min="3" max="12" required>
+                </div>
+                <div class="form-group">
+                    <label for="childInterests">Interests (comma separated)</label>
+                    <input type="text" id="childInterests" placeholder="e.g. animals, space, princesses">
+                </div>
+                <button type="submit" class="submit-story">Add Child</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Little Tales</h3>
+                <p>Making storytelling accessible and engaging for all children.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#" id="createLink">Create</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Popular</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Little Tales. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="index.js"></script>
+
+</body>
+</html>

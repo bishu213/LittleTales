@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Tales - Login & Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== Global Reset ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      /* background: rgba(184, 173, 255, 0.275); */
+      /* background: rgba(0,0,0,0.4); */
+    }
+
+    body {
+      background: url('./images/back0.png') center/cover no-repeat;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      background-color: #f0f4ff;
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ===== Home Button (Top-Right Corner) ===== */
+    .home-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ffc233;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: background-color 0.3s ease;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .home-button:hover {
+      background-color: rgb(255, 221, 97);
+    }
+
+    /* ===== Wrapper & Form Container ===== */
+    .wrapper {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100vh;
+      padding-right: 5%;
+    }
+
+    .container {
+      backdrop-filter: blur(15px);
+      background: rgba(0, 255, 255, 0.284);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 470px;
+      box-shadow: 0 0 25px rgba(255, 0, 255, 0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ===== Form Styles ===== */
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: rgb(255, 255, 255);
+    }
+
+    .form {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .form.active {
+      display: flex;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 45px 12px 15px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      outline: none;
+      background-color: #fff;
+      color: #000000;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .input-group input::placeholder {
+      color: #e0e0e0;
+    }
+
+    .input-group input:focus {
+      box-shadow: 0 0 8px 2px #ffc233, 0 0 15px 3px #ffc233;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: #a5a3a3;
+      transition: color 0.3s ease;
+    }
+
+    .input-group input:focus+i {
+      color: #ffc233;
+    }
+
+    /* ===== Buttons ===== */
+    button {
+      background-color: #ffc233;
+      color: white;
+      display: inline-flex;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      transition: background-color 0.3s;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: rgb(255, 221, 97);
+    }
+
+    .toggle-text {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: white;
+    }
+
+    .toggle-text a {
+      color: #f9e906;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .wrapper {
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .home-button {
+        top: 15px;
+        right: 15px;
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Home button aligned top-right -->
+  <button class="home-button" onclick="window.location.href='index.html'">
+    <i class="fas fa-home"></i> Home
+  </button>
+
+  <div class="wrapper">
+    <div class="container">
+      <!-- Login Form -->
+      <form id="loginForm" class="form active">
+        <h2>Login to Little Tales</h2>
+        <div class="input-group">
+          <input id="loginEmail" type="email" placeholder="Email" required>
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="input-group">
+          <input id="loginPassword" type="password" placeholder="Password" required>
+          <i class="fas fa-lock"></i>
+        </div>
+        <button type="submit">Login</button>
+        <div class="toggle-text">
+          Don't have an account? <a onclick="toggleForm('register')">Register</a>
+        </div>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="form">
+        <h2>Create Little Tales Account</h2>
+        <div class="input-group">
+          <input id="regName" type="text" placeholder="Full Name" required>
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="input-group">
+          <input id="regEmail" type="email" placeholder="Email" required>
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="input-group">
+          <input id="regPassword" type="password" placeholder="Password" required>
+          <i class="fas fa-lock"></i>
+        </div>
+        <div class="input-group">
+          <input id="regConfirm" type="password" placeholder="Confirm Password" required>
+          <i class="fas fa-lock"></i>
+        </div>
+        <button type="submit">Register</button>
+        <div class="toggle-text">
+          Already have an account? <a onclick="toggleForm('login')">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:4000/api/auth';
+
+    function toggleForm(type) {
+      document.getElementById('loginForm').classList.toggle('active', type === 'login');
+      document.getElementById('registerForm').classList.toggle('active', type === 'register');
+    }
+
+    // Registration
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = regName.value.trim();
+      const email = regEmail.value.trim();
+      const password = regPassword.value;
+      const confirm = regConfirm.value;
+      if (password !== confirm) return alert('Passwords do not match!');
+
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('Registered successfully! Please login.');
+          toggleForm('login');
+        } else alert(data.message || 'Registration failed');
+      } catch {
+        alert('Server error.');
+      }
+    });
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('Login successful!');
+          localStorage.setItem('accessToken', data.accessToken);
+          localStorage.setItem('userName', data.name); //local store user name
+          window.location.href = 'index.html';
+        } else alert(data.message || 'Login failed');
+      } catch {
+        alert('Server error.');
+      }
+    });
+  </script>
+</body>
+</html>

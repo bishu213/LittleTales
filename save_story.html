@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Tales - Saved Stories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --secondary: #ff8c66;
+            --accent: #ffd166;
+            --light: #f7f9fc;
+            --dark: #2d3748;
+            --success: #48bb78;
+            --danger: #e53e3e;
+            --text-size: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-y: scroll;
+            /* Reserve space */
+            scrollbar-width: none;
+            /* Hide scrollbar (Firefox) */
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar (Chrome/Safari/Edge) */
+        }
+
+        body {
+            height: 200vh;
+            font-family: 'Comic Neue', cursive;
+            background-color: #f0f4ff;
+            color: var(--dark);
+            overflow-x: hidden;
+            font-size: var(--text-size);
+            transition: all 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a5acd, #8a7aff);
+            padding: 15px 20px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            /* logo left, buttons right */
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-buttons ul {
+            list-style: none;
+            display: flex;
+            /* side by side */
+            gap: 20px;
+
+
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            /* list-style: none; */
+        }
+
+        .btn-nav {
+            background-color: #ffc233;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+
+        }
+
+        .btn-nav:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+
+        /* Main Content */
+        .main-content {
+            margin-top: 30px;
+        }
+
+        .page-title {
+            color: #6a5acd;
+            ;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .story-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-image {
+            height: 180px;
+            background: linear-gradient(135deg, #6b8cae 0%, #6a5acd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .story-content {
+            padding: 20px;
+        }
+
+        .story-title {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #2c3e50#6a5acd;
+            ;
+            font-weight: 600;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .story-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-read {
+            background-color: #ffd166;
+            color: rgb(9, 8, 8);
+        }
+
+        .btn-read:hover {
+            background-color: #48bb78;
+            ;
+            color: #0c0b0b;
+        }
+
+        .btn-remove {
+            background-color: #faf9f8;
+            color: #777;
+            border: 1px solid #ddd;
+        }
+
+        .btn-remove:hover {
+            background-color: #c7240f;
+            color: #f9f8f8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .empty-state h3 {
+            color: #4a6fa5;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: #777;
+            margin-bottom: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-explore {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn-explore:hover {
+            background-color: #3a5a80;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgb(5, 5, 5);
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section p {
+            color: #b6bac1;
+
+        }
+
+        .footer-section h4 {
+            color: #b6bac1;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #b6bac1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #b6bac1;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #b6bac1;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .search-bar {
+                margin: 15px 0;
+                width: 100%;
+            }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="images/image-Photoroom.png" alt="Little Tales Logo">
+                    <span>Little Tales</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Type here to search">
+                </div>
+                <nav class="nav-buttons">
+                    <ul>
+                        <li><a href="#" class="btn-nav" id="home">Dashboard</a></li>
+                        <li><a href="#" class="btn-nav" id="home-page">Profile</a></li>
+                    </ul>
+                </nav>
+
+
+
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <h1 class="page-title">Saved Stories</h1>
+
+            <div class="stories-grid">
+                <!-- Story Card 1 -->
+                <div class="story-card">
+                    <div class="story-image">The Brave Little Rabbit</div>
+                    <div class="story-content">
+                        <h3 class="story-title">The Brave Little Rabbit</h3>
+                        <div class="story-meta">
+                            <span>5 min read</span>
+                            <span>Saved: 2 days ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card 2 -->
+                <div class="story-card">
+                    <div class="story-image">Adventure in Space</div>
+                    <div class="story-content">
+                        <h3 class="story-title">Adventure in Space</h3>
+                        <div class="story-meta">
+                            <span>8 min read</span>
+                            <span>Saved: 1 week ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card 3 -->
+                <div class="story-card">
+                    <div class="story-image">The Magical Forest</div>
+                    <div class="story-content">
+                        <h3 class="story-title">The Magical Forest</h3>
+                        <div class="story-meta">
+                            <span>6 min read</span>
+                            <span>Saved: 3 days ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card 4 -->
+                <div class="story-card">
+                    <div class="story-image">Underwater Mystery</div>
+                    <div class="story-content">
+                        <h3 class="story-title">Underwater Mystery</h3>
+                        <div class="story-meta">
+                            <span>10 min read</span>
+                            <span>Saved: 2 weeks ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card 5 -->
+                <div class="story-card">
+                    <div class="story-image">The Lost Treasure</div>
+                    <div class="story-content">
+                        <h3 class="story-title">The Lost Treasure</h3>
+                        <div class="story-meta">
+                            <span>7 min read</span>
+                            <span>Saved: 5 days ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card 6 -->
+                <div class="story-card">
+                    <div class="story-image">Princess and the Dragon</div>
+                    <div class="story-content">
+                        <h3 class="story-title">Princess and the Dragon</h3>
+                        <div class="story-meta">
+                            <span>9 min read</span>
+                            <span>Saved: 1 month ago</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="btn btn-read">Read</button>
+                            <button class="btn btn-remove">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Little Tales</h4>
+                    <p>Making storytelling accessible and engaging for all children.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#">Stories</a></li>
+                        <li><a href="#">Create</a></li>
+                        <li><a href="#">Categories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Little Tales. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Functionality for removing saved stories
+        document.querySelectorAll('.btn-remove').forEach(button => {
+            button.addEventListener('click', function () {
+                const storyCard = this.closest('.story-card');
+                storyCard.style.opacity = '0';
+                setTimeout(() => {
+                    storyCard.remove();
+                    checkEmptyState();
+                }, 300);
+            });
+        });
+
+        // Functionality for reading stories
+        document.querySelectorAll('.btn-read').forEach(button => {
+            button.addEventListener('click', function () {
+                const storyTitle = this.closest('.story-content').querySelector('.story-title').textContent;
+                alert(`Opening story: ${storyTitle}`);
+                // In a real application, this would navigate to the reading page
+            });
+        });
+        document
+            .getElementById("home-page")
+            .addEventListener("click", function () {
+                // alert("Show saved stories here!");
+                window.location.href = "index.html";
+                // Yahan aap apna modal ya page open karwa sakte ho
+            });
+
+
+        // Check if there are no stories and show empty state
+        function checkEmptyState() {
+            const storiesGrid = document.querySelector('.stories-grid');
+            if (storiesGrid.children.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <h3>No Saved Stories Yet</h3>
+                    <p>It looks like you haven't saved any stories yet. Explore our collection of stories and save your favorites to read later.</p>
+                    <a href="#" class="btn-explore">Explore Stories</a>
+                `;
+                storiesGrid.parentNode.appendChild(emptyState);
+            }
+        }
+    </script>
+</body>
+
+</html>
